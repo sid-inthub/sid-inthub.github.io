@@ -858,3 +858,71 @@ details.experience-details[open] summary {
     transform: translateY(0) rotate(-45deg);
   }
 }
+
+/*
+* VIEWS AND PROJECT STORIES (2026-12-17, Sid's Q-GITHUB A and Q-GITHUB-LANES B)
+* The switch under the role line links the three views (/, /architecture/, /product/); the stories
+* open the Projects section, one card each, before the detailed cards.
+*/
+.view-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 4px 0 14px;
+  padding: 3px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.view-switch a {
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.view-switch a:hover {
+  color: var(--text-color);
+}
+
+.view-switch a[aria-current='page'] {
+  background: var(--primary-color);
+  color: var(--background-color);
+}
+
+.view-switch a:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.stories-lede {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.stories {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.story .project-description {
+  margin: 8px 0;
+}
+
+.story-outcome,
+.story-outcome strong {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.story-more {
+  margin-top: 10px;
+}
+
+.stories-detail-title {
+  font-size: 1.15rem;
+  margin: 8px 0 14px;
+}

@@ -1,7 +1,11 @@
+{% assign view = page.view | default: "both" %}{% assign data = site.data.profile %}
 <div class="profile-section" id="profile-section">
-    <img src="./assets/images/sid-mini-pic.jpg" alt="Siddharth Shanmugam" class="profile-image" loading="lazy">
+    <img src="{{ '/assets/images/sid-mini-pic.jpg' | relative_url }}" alt="Siddharth Shanmugam" class="profile-image" loading="lazy">
     <h1 class="profile-title">Siddharth Shanmugam</h1>
-    <h2 class="profile-subtitle">Solution Architect &amp; Product Owner &middot; AI products, built end to end</h2>
+    {% if view == "both" %}<h2 class="profile-subtitle">Solution Architect &amp; Product Owner &middot; AI products, built end to end</h2>{% else %}<h2 class="profile-subtitle">{{ data.VIEWS[view].role | escape }}</h2>{% endif %}
+    <nav class="view-switch" aria-label="View">
+        {% for v in data.VIEW_LIST %}<a href="{{ data.VIEWS[v].path | relative_url }}"{% if v == view %} aria-current="page"{% endif %}>{{ data.VIEWS[v].label | escape }}</a>{% endfor %}
+    </nav>
     <p class="profile-description">
         I'm a solution architect and product owner with 20+ years in integration and solution architecture
         across retail, superannuation, banking, government and mining. I start from the customer's problem, decide

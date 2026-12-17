@@ -30,13 +30,13 @@ Phase 2 (`sid-inthub-profile`, Next.js, live at `sid.inthub.com.au`) is the **ac
 
 ## Site structure
 
-- `index.md` — single-page shell using `_layouts/default.html`. Includes 5 section partials and inlines a tab/segmented-control wrapper.
+- `index.md` (Both), `view-architecture.md` and `view-product.md` (served at `/architecture/` and `/product/`, noindex) share `_includes/home-body.html`: the 5 section partials and the tab wrapper. A view sets the role line, the story order and the skills order from `_data/profile.json`, generated from sid-inthub-profile `content/profile.ts` (2026-12-17). The view files are not `architecture.md`: this Mac's filesystem ignores case, and that name overwrites `ARCHITECTURE.md`.
 - `_includes/` — `head.html`, `header.html`, and the 5 section partials: `section-profile.html`, `section-projects.html`, `section-skills.html`, `section-certifications.html`, `section-experience.html`.
 - `_layouts/default.html` — outer chrome (head, header, main container, JS bundle).
 - `assets/css/main.css` (~770 lines, the only stylesheet a page loads: design direction A since 2026-11-18) and `assets/css/styles.css` (legacy, ~420 lines, linked by no page).
 - `assets/js/main.js` — mobile nav toggle, dark/light theme toggle (persisted to `localStorage` with `prefers-color-scheme` fallback), segmented-tab switching, hash-link → tab routing.
 - `assets/images/` — profile photos.
-- `_data/`, `_themes/` — currently empty. Reserved.
+- `_data/profile.json` — the stories, views and skills rows (see above); `_themes/` is empty.
 - `_config.yml` — site title, description, theme, plugins.
 
 ### Where to edit what
