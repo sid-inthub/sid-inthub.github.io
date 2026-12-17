@@ -1,5 +1,33 @@
+{% assign view = page.view | default: "both" %}{% assign data = site.data.profile %}
 <section class="section" id="projects">
     <h2 class="section-title">Key Projects</h2>
+    <!-- The project stories, in this view's order (Sid's Q-GITHUB A, 2026-12-17): word for word the
+         stories on sid.inthub.com.au/work, from _data/profile.json. The cards below keep the detail. -->
+    <p class="stories-lede">What I did, the outcome and the call I made in each. More on <a href="https://sid.inthub.com.au/work/" target="_blank" rel="noopener noreferrer">sid.inthub.com.au/work</a>.</p>
+    <div class="stories">
+        {% for id in data.VIEW_ORDER[view].stories %}{% assign st = data.STORIES[id] %}
+        <article class="project-card story" id="{{ st.id }}">
+            <div class="project-content">
+                <p class="project-role">{{ st.meta | escape }}</p>
+                <h3 class="project-title">{{ st.title | escape }}</h3>
+                <p class="project-description"><strong>What I did.</strong> {{ st.did | escape }}</p>
+                <p class="project-description story-outcome"><strong>Outcome.</strong> {{ st.outcome | escape }}</p>
+                <p class="project-description"><strong>{{ st.hardLabel | escape }}</strong> {{ st.hard | escape }}</p>
+                <details class="experience-details">
+                    <summary>Read the full story</summary>
+                    <div class="story-more">
+                        <p class="project-description"><strong>Challenge.</strong> {{ st.challenge | escape }}</p>
+                        <p class="project-description"><strong>My part.</strong> {{ st.part | escape }}</p>
+                        <p class="project-description"><strong>In detail.</strong></p>
+                        <ul class="experience-points">{% for d in st.detail %}<li>{{ d | escape }}</li>{% endfor %}</ul>
+                        <p class="project-description"><strong>How it was measured.</strong> {{ st.measured | escape }}</p>
+                    </div>
+                </details>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <h3 class="stories-detail-title">The products and roles, in detail</h3>
     <div class="projects-grid">
 
         <div class="project-card">
