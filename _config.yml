@@ -8,3 +8,16 @@ remote_theme: pages-themes/minimal@v0.2.0
 plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
+
+# The picture shown when a link to this page is shared (og:image and a large twitter:card, through jekyll-seo-tag).
+# The same picture as sid.inthub.com.au's app/opengraph-image.png: change both together, under a new file name,
+# because LinkedIn caches a picture by its URL.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/images/share-card.png
+        width: 1200
+        height: 630
+        alt: "Siddharth Shanmugam - Solution Architect & Product Owner. AI products, built end to end. sid.inthub.com.au"
