@@ -6,6 +6,8 @@
 
 :root {
   --primary-color: #1b4fb5;
+  /* The cobalt behind white text (the chosen view). In dark it differs from --primary-color, the cobalt used as text. */
+  --accent-fill: #1b4fb5;
   --secondary-color: #14171c;
   --text-color: #14171c;
   --text-muted: #4f5865;
@@ -27,17 +29,18 @@
   line-gap-override: 0%;
 }
 
-/* Dark theme: main.js sets data-theme on <body> */
+/* Dark theme: main.js sets data-theme on <body>. The same Graphite values as sid.inthub.com.au (2026-12-22) */
 [data-theme="dark"] {
-  --primary-color: #8db0ff;
-  --secondary-color: #e9edf5;
-  --text-color: #e9edf5;
-  --text-muted: #a4aec2;
-  --background-color: #0c111d;
-  --card-background: #141b2b;
-  --border-color: #27314a;
-  --header-background: #0c111d;
-  --hover-color: #1c2538;
+  --primary-color: #82a8ff;
+  --accent-fill: #2b62d9;
+  --secondary-color: #ebecef;
+  --text-color: #ebecef;
+  --text-muted: #c1c5cc;
+  --background-color: #121315;
+  --card-background: #1f2125;
+  --border-color: #3a3e45;
+  --header-background: #121315;
+  --hover-color: #292c31;
   color-scheme: dark;
 }
 
@@ -888,8 +891,8 @@ details.experience-details[open] summary {
 }
 
 .view-switch a[aria-current='page'] {
-  background: var(--primary-color);
-  color: var(--background-color);
+  background: var(--accent-fill);
+  color: #ffffff;
 }
 
 .view-switch a:focus-visible {
