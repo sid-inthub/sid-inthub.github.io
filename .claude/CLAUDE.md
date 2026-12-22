@@ -15,6 +15,8 @@ Phase 2 (`sid-inthub-profile`, Next.js, live at `sid.inthub.com.au`) is the **ac
 
 - **2026-11-21, on Sid's explicit ask** ("Do All as recommended", row 6 of the recommendations in sid-inthub-profile `docs-local/Resume/2026-11-resume-overhaul/11-skills-table-gates.md`): the Skills tab opens with a six-row skills table (Area, Tools and methods, Proof) and the long list is folded under "All skills" (`details.experience-details.skills-all`), unchanged. The table's rows are the same as sid.inthub.com.au's (`05-canonical-copy.md` section 4a): change both sites together. The availability line leads with architecture. **The standing rule is unchanged: content refreshes only, no further redesign without an explicit ask.**
 
+- **2026-12-22, on Sid's explicit ask** (Q-DARK A, Q-BUTTON A, Q-IMAGES A; row PF31 in inthub-common's Profile master): the dark theme's colours in `assets/css/main.css` became Graphite, the same values as sid.inthub.com.au's, with one new token, `--accent-fill` (the cobalt behind the chosen view's white label), and the share picture was redrawn to match. Colours only; the light theme did not change. Keep the two sites' dark values equal. **The standing rule is unchanged: content refreshes only, no further redesign without an explicit ask.**
+
 ---
 
 ## Stack

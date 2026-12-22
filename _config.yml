@@ -11,13 +11,13 @@ plugins:
 
 # The picture shown when a link to this page is shared (og:image and a large twitter:card, through jekyll-seo-tag).
 # The same picture as sid.inthub.com.au's app/opengraph-image.png: change both together, under a new file name,
-# because LinkedIn caches a picture by its URL.
+# because LinkedIn caches a picture by its URL. share-card.png (the first one, navy) stays for links already shared.
 defaults:
   - scope:
       path: ""
     values:
       image:
-        path: /assets/images/share-card.png
+        path: /assets/images/share-card-graphite.png
         width: 1200
         height: 630
         alt: "Siddharth Shanmugam - Solution Architect & Product Owner. AI products, built end to end. sid.inthub.com.au"
