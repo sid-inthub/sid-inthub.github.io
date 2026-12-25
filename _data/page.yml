@@ -94,7 +94,7 @@ products:
       url: "https://cliqbooks.com"
       # facts 3 gives "Ordering pages for independent authors. Readers pay the author directly by
       # UPI." The second sentence is left to the Payment row, so the column says it once.
-      line: "Ordering pages for independent authors."             # facts 3, shortened
+      line: "Online book ordering for independent authors."       # facts 3, shortened
       status: "New: authors join by invitation, starting in India."   # facts 3
       rows:                                                       # facts 8: cliqbooks.com's own words
         - label: "Readers"
