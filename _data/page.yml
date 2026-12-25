@@ -144,7 +144,7 @@ writing:
       url: "https://inthub.com.au/blogs/cliqmenu-handed-to-ai-agents"
 
 footer:
-  left: "Siddharth Shanmugam · Melbourne, Australia"               # D, facts 2
+  left: "Siddharth Shanmugam · Brisbane or Melbourne, Australia"   # facts 2 (Sid, 2026-12-25)
   main_label: "Main site: sid.inthub.com.au"                       # D
 
 # Where the old page's sections went (assets/js/main.js forwards an old #link to the main site).
