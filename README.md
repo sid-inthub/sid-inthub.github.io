@@ -1,20 +1,19 @@
-# sid-inthub.github.io — Phase 1 portfolio (maintenance)
+# sid-inthub.github.io — the build page
 
-Personal portfolio site for **Siddharth Shanmugam**, Solution Architect & Product Owner, who built CliqMenu and CliqHours at INTHUB.
+A short page for people who read code: how **Siddharth Shanmugam** builds three SaaS products (CliqMenu, CliqHours and CliqBooks) with AI agents. His profile, skills and project stories are on his main site, [sid.inthub.com.au](https://sid.inthub.com.au).
 
 Built with **Jekyll** and deployed via **GitHub Pages**.
 
 - **Live:** https://sid-inthub.github.io/
-- **Status:** Phase 1 — maintenance only. Decided 2026-09-26: keep and refresh (content refreshes allowed; still no redesign). The active personal site is **Phase 2**, [`sid-inthub-profile`](https://github.com/INTHUB/sid-inthub-profile) (Next.js 16), live at [sid.inthub.com.au](https://sid.inthub.com.au) since 2026-05-09.
+- **Status:** maintenance. Rebuilt as the build page on 2026-12-25; before that it was a portfolio page with skills, certifications and experience tabs, which now live on the main site ([`sid-inthub-profile`](https://github.com/INTHUB/sid-inthub-profile), Next.js).
 
-For system design, see [`ARCHITECTURE.md`](ARCHITECTURE.md). For Claude Code working agreements, see [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
+For the system design, see [`ARCHITECTURE.md`](ARCHITECTURE.md). For Claude Code working agreements, see [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
 
 ## Local development
 
 ### Prerequisites
 
-- Ruby (system Ruby on macOS works; rbenv/asdf also fine)
-- Bundler
+- Ruby 3.x (not 4: Jekyll 3.9 refuses it) and Bundler
 
 ### Setup
 
@@ -29,35 +28,32 @@ Open http://localhost:4000.
 
 ## Where to edit what
 
-| Change                                | File                                    |
-| ------------------------------------- | --------------------------------------- |
-| Profile name, headline, bio, contacts | `_includes/section-profile.html`        |
-| Projects                              | `_includes/section-projects.html`       |
-| Skills                                | `_includes/section-skills.html`         |
-| Certifications & education            | `_includes/section-certifications.html` |
-| Experience                            | `_includes/section-experience.html`     |
-| Header nav, theme toggle button       | `_includes/header.html`                 |
-| Colors, layout, spacing               | `assets/css/main.css`                   |
-| Tab / theme / nav behavior            | `assets/js/main.js`                     |
-| Site title, SEO description           | `_config.yml`                           |
-
-`index.md` is a thin shell that pulls these partials together. You rarely need to edit it.
+| Change | File |
+| --- | --- |
+| Any sentence, number, link or status | `_data/page.yml` |
+| The order or markup of the sections | `index.html` |
+| The "how a change ships" picture | `_includes/diagram-ship.html` (a copy of the main site's) |
+| Header and footer | `_includes/header.html`, `_includes/footer.html` |
+| Colours, layout, spacing | `assets/css/main.css` |
+| Theme switch, old-link forwarding | `assets/js/main.js` |
+| Site title, description, files left out of the site | `_config.yml` |
+| Where `/architecture/` and `/product/` forward | `view-architecture.md`, `view-product.md` |
 
 ## Deployment
 
-GitHub Pages deploys automatically on push to `main` via [`.github/workflows/jekyll-gh-pages.yml`](.github/workflows/jekyll-gh-pages.yml).
+GitHub Pages deploys on a push to `main` via [`.github/workflows/jekyll-gh-pages.yml`](.github/workflows/jekyll-gh-pages.yml).
 
 Branch model:
 
-- `aidev` — working branch. All commits land here first.
-- `main` — deploy branch. Manually open a PR from `aidev` → `main` and merge to deploy.
+- `aidev`: the working branch. All commits land here first.
+- `main`: the deploy branch. A PR from `aidev` to `main`, opened and merged by hand, deploys.
 
-There is **no auto-promote workflow** in this repo. Deploys are intentionally gated by a manual PR merge.
+There is **no auto-promote workflow** in this repo. Deploys are gated by that manual merge.
 
 ## Stack
 
-- Jekyll 3.9.3
-- Remote theme: [`pages-themes/minimal@v0.2.0`](https://github.com/pages-themes/minimal) — heavily overridden by local CSS
+- Jekyll 3.9
+- Remote theme: [`pages-themes/minimal@v0.2.0`](https://github.com/pages-themes/minimal); the layouts and CSS are local, so nothing of it shows
 - kramdown Markdown processor
 - Plugins: `jekyll-remote-theme`, `jekyll-seo-tag`
 

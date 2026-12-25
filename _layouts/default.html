@@ -6,15 +6,13 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to the page</a>
   {% include header.html %}
-  <div class="container">
-    <main>
-      <div class="main-container">
-        {{ content }}
-      </div>
-    </main>
-  </div>
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}" data-main="{{ site.data.page.main_site }}" data-moved='{{ site.data.page.moved | jsonify }}'></script>
 </body>
 
 </html>

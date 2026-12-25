@@ -1,0 +1,161 @@
+# Every sentence and number on the page, written once (2026-12-25; Profile roadmap PF32).
+# Where each line is from:
+#   facts N    sid-inthub-profile docs-local/profile-refresh/facts.md, section N: Sid's answers of
+#              25 Dec 2026 and the counts recounted that day. The numbers live there.
+#   D          the GitHub view of option D, the drawing Sid picked.
+#   main site  a line already published on sid.inthub.com.au (its content/profile.ts).
+# Change a number or a status only after facts.md changes. No em or en dashes. CliqMenu is always
+# "an invite-only pilot in New Zealand". CliqBooks: no technology, dates, counts, AI or App Store.
+
+main_site: "https://sid.inthub.com.au/"
+email: "sid.shan@outlook.com"
+
+nav:
+  ships: "How it ships"                 # D
+  products: "Products"                  # D
+  writing: "Writing"                    # D
+  main: "Main site"                     # D
+
+hero:
+  eyebrow: "The build side of my work"                             # D
+  headline: "How I build three SaaS products with AI agents"       # facts 8 (Q-HEADLINE A)
+  lede: "This page is for people who read code. Who I am, my skills and the project stories are on my main site."   # D
+  main_label: "Go to sid.inthub.com.au"                            # D
+  email_label: "Email me"                                          # D, facts 2
+
+ships:
+  heading: "From spec to production"                               # D
+  # The picture is _includes/diagram-ship.html, a copy of the main site's. Its wide form draws this
+  # sentence inside it; the tall form has no room, so the page says it under the tall form only.
+  loop: "Lessons become rules, so the next session starts where this one stopped."   # main site
+  counts: "More than 15,000 commits in 2026 across 40+ repositories, more than 90% co-authored with Claude Code."   # facts 4
+  counted: "Counted from git across every repository, and recounted before each publish (last count: 25 December 2026)."   # facts 4
+
+reads:
+  heading: "What every agent session reads first"                  # D
+  items:
+    - title: "Rules and skills"                                    # D
+      text: "How each codebase works, and what never to do again. 190+ repo-specific skills."   # D; the count is facts 4
+    - title: "Sources of truth"                                    # D
+      # Sid's wording of 2026-12-25, at his review. The drawing said "One per fact: business
+      # context, data flow, roadmap."; two of those three documents were archived in October.
+      text: "One place for each fact, such as the roadmap for status and dates."
+    - title: "Memory"                                              # D
+      text: "Kept per repo, plus a hub for cross-repo decisions."
+    - title: "Contracts"                                           # D
+      text: "Shared data shapes and cross-repo rules, kept current."
+
+products:
+  heading: "The products, as built"                                # D
+  lede: "AI agents write most of the code, under my specs and review."   # facts 2 (the bio's last sentence)
+  note: "50+ Lambda functions across CliqMenu and CliqHours, with each environment in its own AWS account."   # facts 4
+  # Sid's line of 2026-12-25, at his review. Checked true that day: every CliqMenu, CliqHours and
+  # CliqBooks repository on GitHub is private. If one is ever made public, this line goes first.
+  # The page shows it as one sentence pair: "The product code is private. Email me if you'd like
+  # a walkthrough.", with "Email me" as the mail link.
+  code:
+    private: "The product code is private."
+    link: "Email me"
+    rest: "if you'd like a walkthrough."
+  items:
+    - name: "CliqMenu"
+      url: "https://cliqmenu.com"
+      line: "Ordering for food trucks and small restaurants."     # facts 3
+      status: "Live in an invite-only pilot in New Zealand."      # facts 3
+      rows:
+        - label: "Web"
+          text: "React on Vite; Next.js static export"            # D; main site
+        - label: "Mobile"                                         # D; store links: facts 3
+          parts:
+            - t: "Flutter, on the "
+            - t: "App Store"
+              url: "https://apps.apple.com/app/id6648797606"
+            - t: " and "
+            - t: "Google Play"
+              url: "https://play.google.com/store/apps/details?id=com.inthub.cliqmenu"
+        - label: "Backend"
+          text: "Python Lambda, DynamoDB, AppSync Events, EventBridge"   # D; main site
+        - label: "AI"
+          text: "Claude API, RAG, an evaluation gate of 90+ questions"   # D; the count is facts 4
+    - name: "CliqHours"
+      url: "https://cliqhours.com"
+      line: "Timesheets for contractor-heavy teams."              # facts 3
+      status: "In production, invite-only."                       # facts 3 (Q-STATUS A)
+      rows:
+        - label: "Web"
+          text: "React and TypeScript on Vite"                    # D; main site
+        - label: "Backend"
+          text: "Python Lambda, single-table DynamoDB, Cognito"   # D; main site
+        - label: "Decisions"
+          text: "25+ architecture decision records"               # facts 4
+        - label: "Tests"
+          text: "5,000+ automated tests"                          # facts 4
+    - name: "CliqBooks"
+      url: "https://cliqbooks.com"
+      # facts 3 gives "Ordering pages for independent authors. Readers pay the author directly by
+      # UPI." The second sentence is left to the Payment row, so the column says it once.
+      line: "Online book ordering for independent authors."       # facts 3, shortened
+      status: "New: authors join by invitation, starting in India."   # facts 3
+      rows:                                                       # facts 8: cliqbooks.com's own words
+        - label: "Readers"
+          text: "Pre-order a new book, or order one that is ready"
+        - label: "Authors"
+          text: "Every order in one place, ticked off when paid, given or posted"
+        - label: "Payment"
+          text: "UPI, straight to the author; CliqBooks never holds the money"
+        - label: "App"                                            # facts 3 (Q-STORE A): Google Play only
+          parts:
+            - t: "For authors, on "
+            - t: "Google Play"
+              url: "https://play.google.com/store/apps/details?id=com.inthub.cliqbooks.seller"
+
+# Sid's Q-DECISIONS A (25 Dec 2026): the hard call of each product story, in the story's own words
+# (main site, content/profile.ts), shortened and never added to. Each links to its story page.
+decisions:
+  heading: "The calls behind them"
+  link_label: "Read the story"                                     # main site
+  items:
+    - where: "CliqMenu"
+      story: "Field research first, then all five modules redesigned"
+      call: "No app to install, sign-in optional and no SMS."
+      why: "Customers at a truck want to order and go."
+      url: "https://sid.inthub.com.au/work/cliqmenu-field-research/"
+    - where: "Ask CliqMenu"
+      story: "A help assistant that has to cite its sources"
+      call: "Keyword search over the help centre, not a semantic index, and one model call per answer, not an agent."
+      why: "The help is small and changes rarely, merchants' questions stay with one provider, and the steps are known."
+      url: "https://sid.inthub.com.au/work/ask-cliqmenu/"
+    - where: "CliqHours"
+      story: "Tenant-aware from day one"
+      call: "Tenant-aware data from day one, for a tool with one tenant, while building none of the multi-tenant features."
+      why: "When it became a product for other companies, not one existing API handler had to change."
+      url: "https://sid.inthub.com.au/work/cliqhours-tenant-aware/"
+  more_text: "The calls I made at Super Retail Group and Sunsuper are on my main site."
+  more_label: "All five stories"
+  more_url: "https://sid.inthub.com.au/work/"
+
+writing:
+  heading: "Write-ups"                                             # D
+  source: "inthub.com.au"
+  posts:                                                           # facts 7: the exact titles
+    - title: "Five days from empty repositories to production: CliqHours' first version, built with AI agents"
+      url: "https://inthub.com.au/blogs/cliqhours-built-with-ai-agents"
+    - title: "Brownfield, not greenfield: how we handed CliqMenu to AI agents"
+      url: "https://inthub.com.au/blogs/cliqmenu-handed-to-ai-agents"
+
+footer:
+  left: "Siddharth Shanmugam · Melbourne, Australia"               # D, facts 2
+  main_label: "Main site: sid.inthub.com.au"                       # D
+
+# Where the old page's sections went (assets/js/main.js forwards an old #link to the main site).
+moved:
+  skills: "profile/#capabilities"
+  certifications: "profile/#credentials"
+  education: "profile/#credentials"
+  experience: "profile/#timeline"
+  projects: "work/"
+  srg-event-platform: "work/srg-event-platform/"
+  sunsuper-integration-stack: "work/sunsuper-integration-stack/"
+  cliqmenu-field-research: "work/cliqmenu-field-research/"
+  cliqhours-tenant-aware: "work/cliqhours-tenant-aware/"
+  ask-cliqmenu: "work/ask-cliqmenu/"

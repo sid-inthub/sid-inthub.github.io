@@ -1,73 +1,62 @@
-# CLAUDE.md — sid-inthub.github.io (Phase 1 portfolio)
+# CLAUDE.md — sid-inthub.github.io (the build page)
 
-This is **Phase 1** of Sid's personal portfolio — a Jekyll site on GitHub Pages, live at https://sid-inthub.github.io/.
+A Jekyll site on GitHub Pages, live at https://sid-inthub.github.io/. Since 2026-12-25 it is **the build page**: one short page for people who read code, on how Sid's three SaaS products are built. Everyone else is sent to the main site, sid.inthub.com.au (`sid-inthub-profile`, Next.js), the active personal-profile codebase.
 
-Phase 2 (`sid-inthub-profile`, Next.js, live at `sid.inthub.com.au`) is the **active** personal-profile codebase. This repo is in **maintenance mode** per Sid's call. See `ARCHITECTURE.md` at repo root for system design, and `README.md` for the project intro.
+See `ARCHITECTURE.md` for the system design and `README.md` for the intro. **Rules by path are in `.claude/rules/`**: read `copy-and-facts.md` before changing any word or number, and `look-and-picture.md` before changing the styles, the script or the picture.
 
 ---
 
 ## Repo posture
 
-- **Maintenance only.** No redesigns, no theme migrations, no new sections without explicit ask.
-- **Confirm scope before editing.** Most "update my profile" / "improve the site" requests should land in Phase 2 (`/Users/sid/WS/IntHub/inthub/sid-inthub-profile`), not here. Ask if the user's intent is ambiguous.
-- **Decided 2026-09-26: keep and refresh** (content refreshes allowed; still no redesign). This closes the earlier deprecate-vs-301-redirect question — the site stays live and its copy is kept accurate. No CSS/JS/theme/layout changes; keep the existing HTML structure and class names.
-- **2026-11-18, on Sid's explicit ask** (resume overhaul, decision-sheet row 10 in sid-inthub-profile `docs-local/Resume/2026-11-resume-overhaul/`): the page was re-skinned to design direction A through local CSS (`assets/css/main.css`) and its copy refreshed. Source Sans 3 replaced Poppins and Open Sans in one font request; Font Awesome is gone (the toggle's label and the contact row are CSS only); the photo is hidden by one CSS rule and still in the HTML. The structure, class names, tabs, toggle behaviour and remote theme did not change. **The standing rule from here is the same as before: content refreshes only, no further redesign without an explicit ask.** The page must stay in step with sid.inthub.com.au (same headline, title strings and numbers): the shared wording is sid-inthub-profile `docs-local/Resume/2026-11-resume-overhaul/05-canonical-copy.md`.
-
-- **2026-11-21, on Sid's explicit ask** ("Do All as recommended", row 6 of the recommendations in sid-inthub-profile `docs-local/Resume/2026-11-resume-overhaul/11-skills-table-gates.md`): the Skills tab opens with a six-row skills table (Area, Tools and methods, Proof) and the long list is folded under "All skills" (`details.experience-details.skills-all`), unchanged. The table's rows are the same as sid.inthub.com.au's (`05-canonical-copy.md` section 4a): change both sites together. The availability line leads with architecture. **The standing rule is unchanged: content refreshes only, no further redesign without an explicit ask.**
-
-- **2026-12-22, on Sid's explicit ask** (Q-DARK A, Q-BUTTON A, Q-IMAGES A; row PF31 in inthub-common's Profile master): the dark theme's colours in `assets/css/main.css` became Graphite, the same values as sid.inthub.com.au's, with one new token, `--accent-fill` (the cobalt behind the chosen view's white label), and the share picture was redrawn to match. Colours only; the light theme did not change. Keep the two sites' dark values equal. **The standing rule is unchanged: content refreshes only, no further redesign without an explicit ask.**
+- **Maintenance only.** No redesign, no theme migration and no new section without an explicit ask.
+- **Confirm scope before editing.** Most "update my profile" or "improve the site" requests belong in `/Users/sid/WS/IntHub/inthub/sid-inthub-profile`, not here. Ask if the intent is unclear.
+- **One home for each thing.** Roles, skills, certifications, experience and the project stories live on the main site. This page had them until 2026-12-25; don't bring them back.
+- **The explicit asks so far**, each lifting the rule for that piece of work only: 2026-09-26 keep and refresh (not redirect, not delete: closed); 2026-11-18 design direction A; 2026-12-22 the Graphite dark theme (Profile roadmap PF31); **2026-12-25 rebuilt as the build page**, the GitHub view of option D (PF32; Sid's Q-HEADLINE, Q-DECISIONS, Q-KEEP, Q-TITLE, Q-OLDFILES and Q-PUBLIC, all A).
+- **The standing rule is unchanged: content refreshes only, no further redesign without an explicit ask.**
 
 ---
 
 ## Stack
 
-- **Jekyll 3.9.3** + **`pages-themes/minimal@v0.2.0`** as a remote theme (heavily overridden by local CSS).
-- **kramdown** Markdown processor.
-- **Plugins:** `jekyll-remote-theme`, `jekyll-seo-tag`.
+- **Jekyll 3.9** + **`pages-themes/minimal@v0.2.0`** as a remote theme (nothing of it shows: the layouts and CSS are local). kramdown.
+- **Plugins:** `jekyll-remote-theme`, `jekyll-seo-tag`. No others: the forwarding pages are hand-written.
 - **Build/Deploy:** GitHub Pages via `.github/workflows/jekyll-gh-pages.yml` (`actions/jekyll-build-pages` → `deploy-pages`).
-- **No AWS, no S3, no CloudFront.** Different from every other INTHUB repo. Don't propose AWS migrations unless explicitly asked.
-- **No tests, no lint.** GitHub Pages build success is the only check.
+- **No AWS, no S3, no CloudFront.** Don't propose AWS migrations unless explicitly asked.
+- **No tests, no lint.** The GitHub Pages build is the only gate; check a change with a local build first.
 
 ---
 
 ## Site structure
 
-- `index.md` (Both), `view-architecture.md` and `view-product.md` (served at `/architecture/` and `/product/`, noindex) share `_includes/home-body.html`: the 5 section partials and the tab wrapper. A view sets the role line, the story order and the skills order from `_data/profile.json`, generated from sid-inthub-profile `content/profile.ts` (2026-12-17). The view files are not `architecture.md`: this Mac's filesystem ignores case, and that name overwrites `ARCHITECTURE.md`.
-- `_includes/` — `head.html`, `header.html`, and the 5 section partials: `section-profile.html`, `section-projects.html`, `section-skills.html`, `section-certifications.html`, `section-experience.html`.
-- `_layouts/default.html` — outer chrome (head, header, main container, JS bundle).
-- `assets/css/main.css` (~770 lines, the only stylesheet a page loads: design direction A since 2026-11-18) and `assets/css/styles.css` (legacy, ~420 lines, linked by no page).
-- `assets/js/main.js` — mobile nav toggle, dark/light theme toggle (persisted to `localStorage` with `prefers-color-scheme` fallback), segmented-tab switching, hash-link → tab routing.
-- `assets/images/` — profile photos.
-- `_data/profile.json` — the stories, views and skills rows (see above); `_themes/` is empty.
-- `_config.yml` — site title, description, theme, plugins.
+- `index.html`: the page, six sections. **`.html`, not `.md`**: the Markdown step would touch the inline picture.
+- `_data/page.yml`: all copy, each line with its source, and `moved` (where each section of the old page went).
+- `_includes/`: `head.html` (fonts, CSS, the theme script, SEO), `header.html`, `footer.html`, `diagram-ship.html` (a copy of the main site's picture).
+- `_layouts/default.html` (the page) and `_layouts/forward.html` (a page that only forwards).
+- `view-architecture.md`, `view-product.md`: served at `/architecture/` and `/product/`; each forwards to the same view on the main site. Never name a page `architecture.md`: this Mac's filesystem ignores case, and that name overwrites `ARCHITECTURE.md`.
+- `assets/css/main.css`: the only stylesheet a page loads (`styles.css` is legacy, linked by no page). `assets/js/main.js`: the theme switch and old-link forwarding.
+- `assets/images/`: the share pictures (`share-card-graphite.png` in use; `share-card.png` for links already shared) and two photos no page shows.
+- `_config.yml`: title, description, plugins, the share picture, and `exclude` (README.md and ARCHITECTURE.md are not served; in Jekyll 3 the list replaces the defaults, so it names those too).
 
 ### Where to edit what
 
-| Change you want to make                   | File                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------- |
-| Profile name / headline / bio / contacts  | `_includes/section-profile.html`                                  |
-| Projects card content                     | `_includes/section-projects.html`                                 |
-| Skills table and the folded "All skills" list | `_includes/section-skills.html`                               |
-| Certifications & education                | `_includes/section-certifications.html`                           |
-| Experience timeline                       | `_includes/section-experience.html`                               |
-| Site title / SEO description              | `_config.yml`                                                     |
-| Header nav, logo text, theme toggle button | `_includes/header.html`                                          |
-| Colors, spacing, layout                   | `assets/css/main.css` (`styles.css` is legacy and not loaded)     |
-| Tab/theme/nav behavior                    | `assets/js/main.js`                                               |
+| Change you want to make | File |
+| --- | --- |
+| Any sentence, number, link or status | `_data/page.yml` (after facts.md) |
+| The order or markup of the sections | `index.html` |
+| The picture | `_includes/diagram-ship.html`, copied from the main site |
+| Header links, theme switch, footer | `_includes/header.html`, `_includes/footer.html` |
+| Title and description in search and tabs | `_config.yml` |
+| Colours, spacing, layout | `assets/css/main.css` (tokens: the main site first) |
+| Where an old link or view is sent | `moved` in `_data/page.yml`; `view-*.md` |
 
 ---
 
 ## Branch model (this repo only)
 
-- **`aidev`** is the default working branch. **All commits land here first.**
-- **`main`** is the deploy branch — pushes to `main` trigger the GitHub Pages workflow.
-- **No `dev`/`test` tier.** No `auto-promote-pr.yml` workflow in this repo (unlike `sid-inthub-profile`, `website-inthub`, x2 repos).
-- **Promotion is manual** — Sid opens a PR `aidev` → `main` via the GitHub UI or `gh pr create`, then merges.
-
-### Rules
-
-- When the user says "commit and push" for this repo, target **`aidev` only**. Never push directly to `main`.
-- Never open or merge the `aidev → main` PR without explicit instruction. The deploy is intentionally manual.
+- **`aidev`** is the working branch: all commits land here first. **`main`** deploys (a push to it triggers the Pages workflow).
+- **No `dev`/`test` tier** and no `auto-promote-pr.yml` workflow. Sid opens the PR `aidev` → `main` and merges it.
+- "Commit and push" means **`aidev` only**. Never push to `main`; never open or merge the PR without explicit instruction.
+- **Claude cannot push this repo** (its token is for the INTHUB organisation; this repo belongs to the `sid-inthub` user). Commit, and say at plan time that the push, the PR and the merge are Sid's.
 
 ---
 
@@ -79,32 +68,27 @@ bundle exec jekyll serve          # http://localhost:4000 with live reload
 bundle exec jekyll build          # one-shot build into _site/
 ```
 
-- Requires Ruby + Bundler. macOS system Ruby works; rbenv/asdf also fine.
-- `Gemfile.lock` is tracked for local-dev reproducibility. **GitHub Pages ignores it** and resolves its own gem versions, so don't worry about pinning for prod.
-- `_site/` is gitignored. Never commit build output.
-- `.jekyll-cache/` and `.ruby-lsp/` are gitignored (or should be — verify if adding new tooling).
+- **On Sid's Mac the installed gems are broken**, and the M1 Max has Ruby 4, which Jekyll 3.9 refuses. What works: `~/.rubies/ruby-3.4.1`, a scratch `GEM_HOME`, a scratch copy of the repo without `Gemfile.lock`, and a scratch `--destination`.
+- `Gemfile.lock` is tracked for local-dev reproducibility. **GitHub Pages ignores it** and resolves its own gem versions.
+- `_site/`, `.jekyll-cache/` and `.ruby-lsp/` are gitignored. Never commit build output.
 
 ---
 
 ## What NOT to do
 
-- Don't add Tailwind, a JS bundler, or any build step beyond Jekyll. The site is intentionally simple.
-- Don't replace `pages-themes/minimal` with a different theme. The local CSS assumes it.
-- Don't add AWS / Terraform / S3 / CloudFront integration. Phase 1 stays on GitHub Pages.
-- Don't add tests or lint config "just because". There's no value here.
-- Don't restructure the segmented-tab UI or theme toggle without an explicit ask — they work and are wired across CSS + JS + HTML in a way that's easy to break.
-- Don't propose porting Phase 2 features back into this repo. Phase 1 gets content refreshes only; Phase 2 evolves.
-- Don't put a pipe `|` in `_config.yml` or front-matter `title` / `description`. jekyll-seo-tag runs them through Markdown, kramdown reads `A | B` as a table, and the pipe vanishes from og:title and the meta description. Use `·` or a comma (fixed 2026-10-03).
+- Don't add Tailwind, a JS bundler, a plugin or any other dependency without asking Sid.
+- Don't replace `pages-themes/minimal`, and don't add AWS / Terraform / S3 / CloudFront integration.
+- Don't add tests or lint config "just because".
+- Don't put copy in a template, and don't bring back skills, certifications, experience, role cards or a bio.
+- Don't delete a file without Sid's word (`git rm` included).
+- Don't put a pipe `|` in a `title` or `description` (the reason is in `.claude/rules/copy-and-facts.md`).
 
 ---
 
 ## When to escalate / switch repos
 
-If the user's request is really about Phase 2, stop and ask:
+If the request is really about the main site, stop and ask:
 
-> "This is the Phase 1 Jekyll site. The Phase 2 successor (`sid-inthub-profile`, live at `sid.inthub.com.au`) is the active personal-profile codebase. Should I switch over to that repo for this change?"
+> "This is the GitHub build page. The profile site (`sid-inthub-profile`, live at `sid.inthub.com.au`) is the active personal-profile codebase. Should I switch over to that repo for this change?"
 
-If the user wants infra/AWS/contact-form work, point to:
-- **`inthub-infra`** — Terraform IaC for all INTHUB AWS resources (not used by this site).
-- **`inthub-serverless`** — Python Lambda (corporate-site contact form, not used by this site).
-- **`website-inthub`** — INTHUB corporate marketing site.
+For infra, AWS or contact-form work: **`inthub-infra`** (Terraform), **`inthub-serverless`** (the corporate site's contact form) and **`website-inthub`** (the corporate site). None is used by this site.

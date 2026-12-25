@@ -1,0 +1,107 @@
+---
+layout: default
+---
+{% comment %}
+  The build page (2026-12-25, Sid's pick of option D; Profile roadmap PF32): how the three products
+  are built, for people who read code. Everyone else is sent to sid.inthub.com.au.
+  Every sentence and number comes from _data/page.yml, which says where each one is from.
+  This file is .html, not .md, so the Markdown step never touches the inline picture.
+{% endcomment %}
+{% assign d = site.data.page %}
+
+<section class="first">
+  <div class="container first-grid">
+    <div>
+      <p class="first-eyebrow">{{ d.hero.eyebrow | escape }}</p>
+      <h1>{{ d.hero.headline | escape }}</h1>
+      <p class="first-lede">{{ d.hero.lede | escape }}</p>
+    </div>
+    <div>
+      <div class="first-actions">
+        <a class="btn btn-primary" href="{{ d.main_site }}">{{ d.hero.main_label | escape }}</a>
+        <a class="btn btn-ghost" href="mailto:{{ d.email }}">{{ d.hero.email_label | escape }}</a>
+      </div>
+      <p class="first-email">{{ d.email }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="ships">
+  <div class="container">
+    <h2>{{ d.ships.heading | escape }}</h2>
+    <figure class="ship">
+      {% include diagram-ship.html %}
+    </figure>
+    <p class="ship-note"><span class="ship-loop">{{ d.ships.loop | escape }} </span>{{ d.ships.counts | escape }} {{ d.ships.counted | escape }}</p>
+  </div>
+</section>
+
+<section class="sec" id="reads">
+  <div class="container">
+    <h2>{{ d.reads.heading | escape }}</h2>
+    <div class="reads">
+      {% for item in d.reads.items %}
+      <div>
+        <h3>{{ item.title | escape }}</h3>
+        <p>{{ item.text | escape }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <div class="container">
+    <h2>{{ d.products.heading | escape }}</h2>
+    <p class="sec-lede">{{ d.products.lede | escape }}</p>
+    <div class="products">
+      {% for p in d.products.items %}
+      <article class="product">
+        <h3><a href="{{ p.url }}">{{ p.name | escape }}</a></h3>
+        <p class="product-line">{{ p.line | escape }} <span class="product-status">{{ p.status | escape }}</span></p>
+        <dl>
+          {% for row in p.rows %}
+          <dt>{{ row.label | escape }}</dt>
+          <dd>{% if row.parts %}{% for part in row.parts %}{% if part.url %}<a class="text-link" href="{{ part.url }}">{{ part.t | escape }}</a>{% else %}{{ part.t | escape }}{% endif %}{% endfor %}{% else %}{{ row.text | escape }}{% endif %}</dd>
+          {% endfor %}
+        </dl>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="products-note">{{ d.products.note | escape }}</p>
+    <p class="products-code">{{ d.products.code.private | escape }} <a class="text-link" href="mailto:{{ d.email }}">{{ d.products.code.link | escape }}</a> {{ d.products.code.rest | escape }}</p>
+  </div>
+</section>
+
+<section class="sec" id="decisions">
+  <div class="container">
+    <h2>{{ d.decisions.heading | escape }}</h2>
+    <ul class="calls">
+      {% for c in d.decisions.items %}
+      <li class="call">
+        <p class="call-where">{{ c.where | escape }}</p>
+        <div>
+          <p class="call-what">{{ c.call | escape }}</p>
+          <p class="call-why">{{ c.why | escape }}</p>
+        </div>
+        <a class="text-link" href="{{ c.url }}" aria-label="{{ d.decisions.link_label | escape }}: {{ c.story | escape }}">{{ d.decisions.link_label | escape }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="calls-more">{{ d.decisions.more_text | escape }} <a class="text-link" href="{{ d.decisions.more_url }}">{{ d.decisions.more_label | escape }}</a></p>
+  </div>
+</section>
+
+<section class="sec band" id="writing">
+  <div class="container">
+    <h2>{{ d.writing.heading | escape }}</h2>
+    <ul class="posts">
+      {% for post in d.writing.posts %}
+      <li>
+        <a href="{{ post.url }}">{{ post.title | escape }}</a>
+        <span>{{ d.writing.source | escape }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

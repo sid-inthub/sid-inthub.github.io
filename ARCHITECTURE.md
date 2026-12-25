@@ -1,8 +1,8 @@
-# ARCHITECTURE — sid-inthub.github.io (Phase 1)
+# ARCHITECTURE — sid-inthub.github.io (the build page)
 
-System design for the **Phase 1** personal portfolio. This is a static Jekyll site on GitHub Pages — intentionally simple, no backend, no bundler, no AWS.
+System design for the GitHub page: a static Jekyll site on GitHub Pages, with no backend, no bundler and no AWS.
 
-Phase 2 (`sid-inthub-profile`, Next.js → `sid.inthub.com.au`) is a separate codebase and is **not** described here. This repo is in maintenance mode.
+Since 2026-12-25 the page has one job: to show people who read code how Sid's three SaaS products are built. The profile itself (who he is, roles, skills, certifications, experience, project stories) is the main site, `sid-inthub-profile` (Next.js → `sid.inthub.com.au`), a separate codebase that is **not** described here.
 
 ---
 
@@ -21,9 +21,9 @@ flowchart LR
   Pages -->|HTTPS| Visitor[Visitor browser]
 ```
 
-- **No AWS, no S3, no CloudFront.** Hosting is GitHub Pages end-to-end.
-- **No build step in the repo** — `actions/jekyll-build-pages@v1` builds in CI; locally `bundle exec jekyll build` does the same.
-- **No tests, no lint.** GitHub Pages build success is the only gate.
+- **No AWS, no S3, no CloudFront.** Hosting is GitHub Pages end to end.
+- **No build step in the repo**: `actions/jekyll-build-pages@v1` builds in CI; locally `bundle exec jekyll build` does the same.
+- **No tests, no lint.** The GitHub Pages build is the only gate.
 
 ---
 
@@ -31,49 +31,62 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  IndexMd[index.md<br/>layout: default]:::shell --> Layout[_layouts/default.html]
-  Layout --> Head[_includes/head.html<br/>fonts, CSS, SEO]
-  Layout --> Header[_includes/header.html<br/>nav + theme toggle]
-  Layout --> Main[main / content slot]
-  IndexMd --> Profile[_includes/section-profile.html]
-  IndexMd --> Projects[_includes/section-projects.html]
-  IndexMd --> Tabs[Tabs wrapper<br/>segmented control]
-  Tabs --> Skills[_includes/section-skills.html]
-  Tabs --> Certs[_includes/section-certifications.html]
-  Tabs --> Exp[_includes/section-experience.html]
+  Index[index.html<br/>layout: default]:::shell --> Layout[_layouts/default.html]
+  Data[_data/page.yml<br/>every sentence and number]:::data --> Index
+  Layout --> Head[_includes/head.html<br/>fonts, CSS, theme script, SEO]
+  Layout --> Header[_includes/header.html<br/>jumps, main site, theme switch]
+  Layout --> Footer[_includes/footer.html]
   Layout --> JS[assets/js/main.js]
-  Head --> MainCss[assets/css/main.css]
+  Head --> Css[assets/css/main.css]
+  Index --> Ship[_includes/diagram-ship.html<br/>copied from the main site]
+  ViewA[view-architecture.md<br/>/architecture/] --> Fwd[_layouts/forward.html]
+  ViewP[view-product.md<br/>/product/] --> Fwd
+  Fwd -->|forwards to the same view| MainSite[sid.inthub.com.au]
 
   classDef shell fill:#eef,stroke:#88a;
+  classDef data fill:#efe,stroke:#8a8;
 ```
 
-### Single-page shell
+### One page
 
-[`index.md`](index.md) is a thin Jekyll page with `layout: default`. It pulls in the section partials in this order:
+[`index.html`](index.html) holds six sections, in this order:
 
-1. `section-profile` — name, headline, contact links, availability
-2. `section-projects` — five featured project cards (CliqMenu, CliqHours, SRG Integration, Sunsuper ICC, BHP IIB advisory)
-3. A `.tabs-wrapper` div containing a segmented-control (Skills | Certifications & Edu | Experience) and three tab panels
+1. The first screen: what the page is, and the way to the main site.
+2. **From spec to production**: the "how a change ships" picture and the commit counts.
+3. **What every agent session reads first**: rules and skills, sources of truth, memory, contracts.
+4. **The products, as built**: CliqMenu, CliqHours and CliqBooks.
+5. **The calls behind them**: one architecture call per product story, each linking to its story on the main site.
+6. **Write-ups**: the two posts on inthub.com.au.
 
-The tab structure exists in the HTML; behavior is layered on by `main.js`.
+The file is `.html`, not `.md`, so kramdown never touches the inline SVG.
 
-### Layout chrome
+### One data file
 
-[`_layouts/default.html`](_layouts/default.html) wraps content with `head` + `header` + a `.container > main > .main-container` shell + the JS bundle. There is no footer partial — by design.
+Every sentence, number, link and status is in [`_data/page.yml`](_data/page.yml), with a comment naming its source. The templates only place it. The numbers come from the main site's private facts file (sid-inthub-profile `docs-local/profile-refresh/facts.md`), so both sites say the same thing and a fact check is one file against another.
+
+### The picture
+
+[`_includes/diagram-ship.html`](_includes/diagram-ship.html) is a copy of the main site's inline SVG (its `components/DiagramShip.tsx`), in two forms: a wide one from 900px and a tall one below. It is drawn on the page's colour tokens, so it follows the theme. The `.dg` rules in `main.css` are the main site's, copied.
 
 ### Styling
 
-- [`assets/css/main.css`](assets/css/main.css) (~954 lines) — primary stylesheet. Defines the design tokens, dark/light theme via `[data-theme='dark']` on `<body>`, layout, components.
-- [`assets/css/styles.css`](assets/css/styles.css) (~420 lines) — secondary stylesheet, loaded for legacy/auxiliary styles.
-- The `pages-themes/minimal` remote theme is the structural fallback, but local CSS overrides almost every visible aspect.
+[`assets/css/main.css`](assets/css/main.css) is the only stylesheet a page loads. Its tokens have the main site's names and values. Light is the base; dark applies when the system is dark, unless the visitor picked light. `assets/css/styles.css` is legacy and linked by no page. The `pages-themes/minimal` remote theme is still configured, but nothing of it shows.
 
-### Interactive behavior
+### Behaviour
 
-All in [`assets/js/main.js`](assets/js/main.js), no framework. Three concerns:
+[`assets/js/main.js`](assets/js/main.js), no framework, two concerns. The page reads the same without it.
 
-1. **Mobile nav toggle** — hamburger button opens/closes `.nav-links`; click on a link closes it.
-2. **Theme toggle** — reads `localStorage.theme`, falls back to `prefers-color-scheme`, persists on click, updates the icon, listens for OS theme changes.
-3. **Segmented tabs** — toggles `.active` on buttons + panels; reads `#hash` on load and on `hashchange` to deep-link into a specific tab (e.g. `/#experience` opens the Experience tab and scrolls to it).
+1. **Theme switch.** A stored pick (`localStorage.theme`) is applied to `<html>` before first paint by an inline script in the head; the button flips and stores it. With no pick, CSS follows the system.
+2. **Old links.** Until 2026-12-25 the page had Skills, Certifications and Experience tabs and the project stories. A link such as `/#experience` is sent to that section of the main site.
+
+```mermaid
+flowchart LR
+  Old1["/architecture/, /product/"] -->|forward page| V[the same view on sid.inthub.com.au]
+  Old2["/#skills, /#certifications, /#experience"] -->|main.js| P["/profile/ on the main site"]
+  Old3["/#projects, an old story anchor"] -->|main.js| W["/work/ and its story pages"]
+```
+
+The two view addresses forward without a plugin: a refresh tag, a script that carries the `#anchor` across, and a plain link for a browser that runs neither.
 
 ---
 
@@ -100,9 +113,10 @@ sequenceDiagram
 
 **Notes:**
 
-- The workflow uses GitHub's hosted runners and the GitHub-Pages-resolved gem versions — **not** the local `Gemfile.lock`. That's why version drift between local and prod is mostly harmless.
-- Deploy time is ~1–2 min after merge to `main`.
-- `jekyll-gh-pages.yml` is the only workflow. The old no-op `blank.yml` stub was removed on 2026-05-13 (`0673e34`).
+- The workflow uses GitHub's hosted runners and the GitHub-Pages-resolved gem versions, **not** the local `Gemfile.lock`.
+- Deploy time is about 1 to 2 minutes after the merge to `main`.
+- `README.md` and `ARCHITECTURE.md` are left out of the site by `exclude` in `_config.yml` (until 2026-12-25 GitHub Pages served both).
+- This page links to pages of the main site. When both change together, the main site goes live first.
 
 ---
 
@@ -110,10 +124,10 @@ sequenceDiagram
 
 ```mermaid
 flowchart TB
-  subgraph Phase1[Phase 1 — this repo]
-    P1[sid-inthub.github.io<br/>Jekyll + GitHub Pages<br/>sid-inthub.github.io]
+  subgraph Build[The build page: this repo]
+    P1[sid-inthub.github.io<br/>Jekyll + GitHub Pages]
   end
-  subgraph Phase2[Phase 2 — active]
+  subgraph Profile[The profile: active]
     P2[sid-inthub-profile<br/>Next.js + S3 + CloudFront<br/>sid.inthub.com.au]
   end
   subgraph Infra[Supporting INTHUB repos]
@@ -122,26 +136,25 @@ flowchart TB
     Infra3[website-inthub<br/>Corporate site]
   end
 
-  P1 -.replaced by.-> P2
+  P1 -->|sends visitors to| P2
+  P2 -.->|facts, tokens, the picture| P1
   P2 --> Infra1
   Infra3 --> Infra1
   Infra3 --> Infra2
-
-  classDef done fill:#dfd,stroke:#393;
-  classDef active fill:#ffd,stroke:#aa3;
-  class P1 done;
-  class P2 active;
 ```
 
-- Phase 1 (this repo) stays in **maintenance mode** — content refreshes allowed, no redesign.
-- Phase 2 is the place for new profile work.
-- The INTHUB supporting repos (`inthub-infra`, `inthub-serverless`, `website-inthub`) do not interact with this site — GitHub Pages handles everything here.
+- This repo stays in **maintenance mode**: content refreshes only, no redesign without an explicit ask.
+- The main site is the place for new profile work, and the source of this page's numbers, colours and picture.
+- The INTHUB supporting repos do not interact with this site.
 
 ---
 
 ## Decisions worth knowing
 
-- **Stay on `pages-themes/minimal`.** The local CSS assumes its DOM. Replacing the theme would force a full visual rewrite for no gain.
-- **No build step beyond Jekyll.** Adding Tailwind, esbuild, or a JS bundler is explicitly out of scope. Phase 2 is the place for modern tooling.
-- **Manual PR-based deploy.** No `auto-promote-pr.yml` like other INTHUB repos — the manual gate is deliberate so a stray `aidev` commit can't accidentally go live.
-- **Decided 2026-09-26: keep and refresh** (content refreshes allowed; still no redesign). This closes the earlier deprecate vs 301-redirect-to-Phase-2 question.
+- **One job (2026-12-25).** The page shows how the products are built and sends everyone else to the main site. Skills, certifications, experience and the role cards were cut, because the main site's `/profile/` already holds them. Three items the main site lacked were moved there; the older tools were let go.
+- **Copy in a data file.** One file to check against the facts, and templates that cannot drift.
+- **Forwarding without a plugin.** Two tiny pages do what `jekyll-redirect-from` would, with no new dependency.
+- **Stay on `pages-themes/minimal`.** Removing it is a change nobody asked for.
+- **No build step beyond Jekyll.** No Tailwind, esbuild or JS bundler.
+- **Manual PR-based deploy.** No `auto-promote-pr.yml`: the manual gate means a stray `aidev` commit cannot go live.
+- **Decided 2026-09-26: keep the site** (not redirect, not delete). Closed.

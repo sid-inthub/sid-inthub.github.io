@@ -1,5 +1,8 @@
-title: "Siddharth Shanmugam - Solution Architect & Product Owner · AI products, built end to end"
-description: "Portfolio of Siddharth Shanmugam. Solution architect and product owner in Melbourne, Australia. 20+ years of integration and solution architecture, and two SaaS products built end to end with AI agents."
+# The page's own title and description (Sid's Q-TITLE A, 2026-12-25): this is the build page, and
+# sid.inthub.com.au is the profile, so the two no longer carry the same title in search.
+# No pipe in a title or description: jekyll-seo-tag runs them through Markdown and drops it.
+title: "Siddharth Shanmugam - How I build three SaaS products with AI agents"
+description: "How Siddharth Shanmugam builds three SaaS products with AI agents: how a change ships, what each product is built on, and his write-ups. His profile is at sid.inthub.com.au."
 url: https://sid-inthub.github.io
 baseurl: ""
 markdown: kramdown
@@ -8,6 +11,17 @@ remote_theme: pages-themes/minimal@v0.2.0
 plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
+
+# Files that are for the repo, not for the site (Sid's Q-PUBLIC A, 2026-12-25). Until then GitHub
+# Pages served README.md and ARCHITECTURE.md as pages. The list names Jekyll's own defaults too,
+# because in Jekyll 3 a list here replaces them.
+exclude:
+  - README.md
+  - ARCHITECTURE.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
 
 # The picture shown when a link to this page is shared (og:image and a large twitter:card, through jekyll-seo-tag).
 # The same picture as sid.inthub.com.au's app/opengraph-image.png: change both together, under a new file name,

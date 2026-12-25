@@ -1,0 +1,7 @@
+{% assign d = site.data.page %}
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>{{ d.footer.left | escape }}</span>
+    <a href="{{ d.main_site }}">{{ d.footer.main_label | escape }}</a>
+  </div>
+</footer>

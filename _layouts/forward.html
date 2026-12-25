@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+{% comment %}
+  A page that only forwards. /architecture/ and /product/ were views of the old page; each now
+  sends the visitor to the same view on sid.inthub.com.au (2026-12-25). No plugin: a refresh tag,
+  a script that also carries the #anchor across, and a plain link for a browser that runs neither.
+{% endcomment %}
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ page.forward_to }}">
+  <meta http-equiv="refresh" content="0; url={{ page.forward_to }}">
+  <script>location.replace({{ page.forward_to | jsonify }} + location.hash);</script>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+
+<body>
+  <main class="forward">
+    <h1>{{ page.forward_heading | escape }}</h1>
+    <p><a class="text-link" href="{{ page.forward_to }}">{{ page.forward_label | escape }}</a></p>
+  </main>
+</body>
+
+</html>
