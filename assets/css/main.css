@@ -655,6 +655,13 @@ svg {
   color: var(--text-muted);
 }
 
+/* Where the code is: the answer a reader of code looks for, so in the text colour */
+.products-code {
+  max-width: 76ch;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
 @media (max-width: 860px) {
   .products {
     grid-template-columns: minmax(0, 1fr);

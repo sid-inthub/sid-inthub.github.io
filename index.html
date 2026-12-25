@@ -69,6 +69,7 @@ layout: default
       {% endfor %}
     </div>
     <p class="products-note">{{ d.products.note | escape }}</p>
+    <p class="products-code">{{ d.products.code.private | escape }} <a class="text-link" href="mailto:{{ d.email }}">{{ d.products.code.link | escape }}</a> {{ d.products.code.rest | escape }}</p>
   </div>
 </section>
 

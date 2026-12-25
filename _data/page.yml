@@ -37,7 +37,9 @@ reads:
     - title: "Rules and skills"                                    # D
       text: "How each codebase works, and what never to do again. 190+ repo-specific skills."   # D; the count is facts 4
     - title: "Sources of truth"                                    # D
-      text: "One per fact: business context, data flow, roadmap."
+      # Sid's wording of 2026-12-25, at his review. The drawing said "One per fact: business
+      # context, data flow, roadmap."; two of those three documents were archived in October.
+      text: "One place for each fact, such as the roadmap for status and dates."
     - title: "Memory"                                              # D
       text: "Kept per repo, plus a hub for cross-repo decisions."
     - title: "Contracts"                                           # D
@@ -47,6 +49,14 @@ products:
   heading: "The products, as built"                                # D
   lede: "AI agents write most of the code, under my specs and review."   # facts 2 (the bio's last sentence)
   note: "50+ Lambda functions across CliqMenu and CliqHours, with each environment in its own AWS account."   # facts 4
+  # Sid's line of 2026-12-25, at his review. Checked true that day: every CliqMenu, CliqHours and
+  # CliqBooks repository on GitHub is private. If one is ever made public, this line goes first.
+  # The page shows it as one sentence pair: "The product code is private. Email me if you'd like
+  # a walkthrough.", with "Email me" as the mail link.
+  code:
+    private: "The product code is private."
+    link: "Email me"
+    rest: "if you'd like a walkthrough."
   items:
     - name: "CliqMenu"
       url: "https://cliqmenu.com"
