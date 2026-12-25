@@ -1,10 +1,8 @@
 ---
-layout: default
-view: product
+layout: forward
 permalink: /product/
-noindex: true
-title: "Siddharth Shanmugam - Solution Architect & Product Owner · AI products, built end to end"
-availability_status: "Open to architecture, AI & product roles, funded product builds, advisory and partnerships · based in Melbourne, Australia · full work rights in Australia, New Zealand and India · open to the US (E-3 eligible)"
+title: "Siddharth Shanmugam - the Product & AI view"
+forward_to: "https://sid.inthub.com.au/product/"
+forward_heading: "The Product & AI view is on my main site."
+forward_label: "Go to sid.inthub.com.au/product/"
 ---
-
-{% include home-body.html %}
