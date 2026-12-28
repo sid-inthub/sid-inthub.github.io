@@ -6,6 +6,7 @@
 #   main site  a line already published on sid.inthub.com.au (its content/profile.ts).
 # Change a number or a status only after facts.md changes. No em or en dashes. CliqMenu is always
 # "an invite-only pilot in New Zealand". CliqBooks: no technology, dates, counts, AI or App Store.
+# Kidrota (listed on Sid's word, 29 Dec 2026): on trial, so not counted in the three until he says so.
 
 main_site: "https://sid.inthub.com.au/"
 email: "sid.shan@outlook.com"
@@ -47,10 +48,11 @@ reads:
 
 products:
   heading: "The products, as built"                                # D
-  lede: "AI agents write most of the code, under my specs and review."   # facts 2 (the bio's last sentence)
+  # facts 3 (Kidrota is on trial and not counted), then facts 2 (the bio's last sentence)
+  lede: "Three are in production. Kidrota, the fourth, is on trial. AI agents write most of the code, under my specs and review."
   note: "50+ Lambda functions across CliqMenu and CliqHours, with each environment in its own AWS account."   # facts 4
   # Sid's line of 2026-12-25, at his review. Checked true that day: every CliqMenu, CliqHours and
-  # CliqBooks repository on GitHub is private. If one is ever made public, this line goes first.
+  # CliqBooks repository on GitHub is private; Kidrota's too, checked 29 Dec 2026. If one is ever made public, this line goes first.
   # The page shows it as one sentence pair: "The product code is private. Email me if you'd like
   # a walkthrough.", with "Email me" as the mail link.
   code:
@@ -108,6 +110,17 @@ products:
             - t: "For authors, on "
             - t: "Google Play"
               url: "https://play.google.com/store/apps/details?id=com.inthub.cliqbooks.seller"
+    - name: "Kidrota"
+      url: "https://kidrota.com"
+      line: "A planner for two parents: who's taking which kid where, the same on both phones."   # facts 3
+      status: "New, on trial: families join by invitation."       # facts 3
+      rows:                                                       # facts 3, checked in its code 29 Dec 2026
+        - label: "App"
+          text: "React Native with Expo: one codebase for iPhone, Android and the web"
+        - label: "Backend"
+          text: "Python Lambda, single-table DynamoDB, Cognito"
+        - label: "Privacy"                                        # kidrota.com's own promises
+          text: "No accounts for children, no ads and no tracking"
 
 # Sid's Q-DECISIONS A (25 Dec 2026): the hard call of each product story, in the story's own words
 # (main site, content/profile.ts), shortened and never added to. Each links to its story page.
