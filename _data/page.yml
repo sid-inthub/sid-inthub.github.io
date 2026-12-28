@@ -9,7 +9,9 @@
 # Kidrota, the fourth (Sid, 29 Dec 2026): always "on trial"; no families' number, date, price, stores or AI.
 
 main_site: "https://sid.inthub.com.au/"
-email: "sid.shan@outlook.com"
+# The contact form on the main site (Sid, 29 Dec 2026; Profile roadmap PF35). It took the place of the
+# email address: never write an address back into this public repo.
+contact_url: "https://sid.inthub.com.au/#contact"
 
 nav:
   ships: "How it ships"                 # D
@@ -22,7 +24,7 @@ hero:
   headline: "How I build four SaaS products with AI agents"        # facts 8 (Q-HEADLINE A; four since Q-COUNT B)
   lede: "This page is for people who read code. Who I am, my skills and the project stories are on my main site."   # D
   main_label: "Go to sid.inthub.com.au"                            # D
-  email_label: "Email me"                                          # D, facts 2
+  contact_label: "Contact me"                                      # facts 2, PF35
 
 ships:
   heading: "From spec to production"                               # D
@@ -52,11 +54,11 @@ products:
   note: "50+ Lambda functions across CliqMenu and CliqHours, with each environment in its own AWS account."   # facts 4
   # Sid's line of 2026-12-25, at his review. Checked true that day: every CliqMenu, CliqHours and
   # CliqBooks repository on GitHub is private; Kidrota's too, checked 29 Dec 2026. If one is ever made public, this line goes first.
-  # The page shows it as one sentence pair: "The product code is private. Email me if you'd like
-  # a walkthrough.", with "Email me" as the mail link.
+  # The page shows it as one sentence pair: "The product code is private. Contact me if you'd like
+  # a walkthrough.", with "Contact me" as the link to the form.
   code:
     private: "The product code is private."
-    link: "Email me"
+    link: "Contact me"
     rest: "if you'd like a walkthrough."
   items:
     - name: "CliqMenu"

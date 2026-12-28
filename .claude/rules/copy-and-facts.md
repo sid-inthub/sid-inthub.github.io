@@ -19,6 +19,7 @@ paths:
   - a count of AI features; any product codename, repo name or internal file name;
   - that a fresh agent reviews every change: it reviews "changes that touch access, money, data or privacy";
   - em or en dashes (a spaced hyphen, or a full stop).
+- **No email address anywhere in this repo** (Sid, 2026-12-29, PF35): it is public. "Contact me" links to the form on the main site (`contact_url`), so the form must be live there before a change to that link is merged. New commits use GitHub's no-reply address (this clone's local git config).
 - **Plain English, first person.** Stack names always sit under the line that AI agents write most of the code.
 - **One home for each thing.** Who Sid is, his roles, skills, certifications, experience and the project stories live on the main site (`/profile/` and `/work/`). They were cut from this page on purpose: don't bring them back.
 - **Title and description** are the page's own (Q-TITLE A), in `_config.yml`. No pipe `|` in either: jekyll-seo-tag runs them through Markdown, kramdown reads `A | B` as a table, and the pipe vanishes from og:title and the meta description (fixed 2026-10-03).
