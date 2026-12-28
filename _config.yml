@@ -1,8 +1,8 @@
 # The page's own title and description (Sid's Q-TITLE A, 2026-12-25): this is the build page, and
 # sid.inthub.com.au is the profile, so the two no longer carry the same title in search.
 # No pipe in a title or description: jekyll-seo-tag runs them through Markdown and drops it.
-title: "Siddharth Shanmugam - How I build three SaaS products with AI agents"
-description: "How Siddharth Shanmugam builds three SaaS products with AI agents: how a change ships, what each product is built on, and his write-ups. His profile is at sid.inthub.com.au."
+title: "Siddharth Shanmugam - How I build four SaaS products with AI agents"
+description: "How Siddharth Shanmugam builds four SaaS products with AI agents: how a change ships, what each product is built on, and his write-ups. His profile is at sid.inthub.com.au."
 url: https://sid-inthub.github.io
 baseurl: ""
 markdown: kramdown

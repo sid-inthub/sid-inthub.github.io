@@ -1,6 +1,6 @@
 # sid-inthub.github.io — the build page
 
-A short page for people who read code: how **Siddharth Shanmugam** builds three SaaS products (CliqMenu, CliqHours and CliqBooks) with AI agents. His profile, skills and project stories are on his main site, [sid.inthub.com.au](https://sid.inthub.com.au).
+A short page for people who read code: how **Siddharth Shanmugam** builds four SaaS products (CliqMenu, CliqHours, CliqBooks and Kidrota) with AI agents. His profile, skills and project stories are on his main site, [sid.inthub.com.au](https://sid.inthub.com.au).
 
 Built with **Jekyll** and deployed via **GitHub Pages**.
 

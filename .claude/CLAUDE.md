@@ -1,6 +1,6 @@
 # CLAUDE.md — sid-inthub.github.io (the build page)
 
-A Jekyll site on GitHub Pages, live at https://sid-inthub.github.io/. Since 2026-12-25 it is **the build page**: one short page for people who read code, on how Sid's three SaaS products are built. Everyone else is sent to the main site, sid.inthub.com.au (`sid-inthub-profile`, Next.js), the active personal-profile codebase.
+A Jekyll site on GitHub Pages, live at https://sid-inthub.github.io/. Since 2026-12-25 it is **the build page**: one short page for people who read code, on how Sid's four SaaS products are built. Everyone else is sent to the main site, sid.inthub.com.au (`sid-inthub-profile`, Next.js), the active personal-profile codebase.
 
 See `ARCHITECTURE.md` for the system design and `README.md` for the intro. **Rules by path are in `.claude/rules/`**: read `copy-and-facts.md` before changing any word or number, and `look-and-picture.md` before changing the styles, the script or the picture.
 

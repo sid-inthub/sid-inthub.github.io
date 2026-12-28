@@ -6,7 +6,7 @@
 #   main site  a line already published on sid.inthub.com.au (its content/profile.ts).
 # Change a number or a status only after facts.md changes. No em or en dashes. CliqMenu is always
 # "an invite-only pilot in New Zealand". CliqBooks: no technology, dates, counts, AI or App Store.
-# Kidrota (listed on Sid's word, 29 Dec 2026): on trial, so not counted in the three until he says so.
+# Kidrota, the fourth (Sid, 29 Dec 2026): always "on trial"; no families' number, date, price, stores or AI.
 
 main_site: "https://sid.inthub.com.au/"
 email: "sid.shan@outlook.com"
@@ -19,7 +19,7 @@ nav:
 
 hero:
   eyebrow: "The build side of my work"                             # D
-  headline: "How I build three SaaS products with AI agents"       # facts 8 (Q-HEADLINE A)
+  headline: "How I build four SaaS products with AI agents"        # facts 8 (Q-HEADLINE A; four since Q-COUNT B)
   lede: "This page is for people who read code. Who I am, my skills and the project stories are on my main site."   # D
   main_label: "Go to sid.inthub.com.au"                            # D
   email_label: "Email me"                                          # D, facts 2
@@ -48,8 +48,7 @@ reads:
 
 products:
   heading: "The products, as built"                                # D
-  # facts 3 (Kidrota is on trial and not counted), then facts 2 (the bio's last sentence)
-  lede: "Three are in production. Kidrota, the fourth, is on trial. AI agents write most of the code, under my specs and review."
+  lede: "AI agents write most of the code, under my specs and review."   # facts 2 (the bio's last sentence)
   note: "50+ Lambda functions across CliqMenu and CliqHours, with each environment in its own AWS account."   # facts 4
   # Sid's line of 2026-12-25, at his review. Checked true that day: every CliqMenu, CliqHours and
   # CliqBooks repository on GitHub is private; Kidrota's too, checked 29 Dec 2026. If one is ever made public, this line goes first.
@@ -112,7 +111,7 @@ products:
               url: "https://play.google.com/store/apps/details?id=com.inthub.cliqbooks.seller"
     - name: "Kidrota"
       url: "https://kidrota.com"
-      line: "A planner for two parents: who's taking which kid where, the same on both phones."   # facts 3
+      line: "A planner for two parents: who's taking which kid where."   # facts 3
       status: "New, on trial: families join by invitation."       # facts 3
       rows:                                                       # facts 3, checked in its code 29 Dec 2026
         - label: "App"
