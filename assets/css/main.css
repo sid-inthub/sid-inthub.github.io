@@ -593,10 +593,11 @@ svg {
 /*
 * THE PRODUCTS, AS BUILT
 */
+/* Two by two since the fourth product (2026-12-29): three across left it alone on a second row */
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
 }
 
 .product h3 a {

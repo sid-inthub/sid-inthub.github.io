@@ -2,7 +2,7 @@
 
 System design for the GitHub page: a static Jekyll site on GitHub Pages, with no backend, no bundler and no AWS.
 
-Since 2026-12-25 the page has one job: to show people who read code how Sid's three SaaS products are built. The profile itself (who he is, roles, skills, certifications, experience, project stories) is the main site, `sid-inthub-profile` (Next.js → `sid.inthub.com.au`), a separate codebase that is **not** described here.
+Since 2026-12-25 the page has one job: to show people who read code how Sid's four SaaS products are built. The profile itself (who he is, roles, skills, certifications, experience, project stories) is the main site, `sid-inthub-profile` (Next.js → `sid.inthub.com.au`), a separate codebase that is **not** described here.
 
 ---
 
@@ -54,7 +54,7 @@ flowchart TB
 1. The first screen: what the page is, and the way to the main site.
 2. **From spec to production**: the "how a change ships" picture and the commit counts.
 3. **What every agent session reads first**: rules and skills, sources of truth, memory, contracts.
-4. **The products, as built**: CliqMenu, CliqHours and CliqBooks.
+4. **The products, as built**: CliqMenu, CliqHours, CliqBooks and Kidrota (on trial). Two by two on a desktop.
 5. **The calls behind them**: one architecture call per product story, each linking to its story on the main site.
 6. **Write-ups**: the two posts on inthub.com.au.
 
