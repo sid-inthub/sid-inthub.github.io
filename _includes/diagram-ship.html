@@ -1,11 +1,11 @@
 {% comment %}
   "How a change ships": a copy of the picture on sid.inthub.com.au, so both sites show one drawing.
-  Source of truth: sid-inthub-profile components/DiagramShip.tsx and DiagramKit.tsx (commit 361c833,
-  2026-12-25). Never edit the drawing here: when the component changes, render it again and replace
+  Source of truth: sid-inthub-profile components/DiagramShip.tsx and DiagramKit.tsx (commit 8769991,
+  2027-01-02). Never edit the drawing here: when the component changes, render it again and replace
   this file whole. Two forms of the same five steps: the wide one from 900px, the tall one below
   (assets/css/main.css shows one of them). The filled boxes are mine.
 {% endcomment %}
-<svg class="dg dg-ship-wide" viewBox="0 0 1000 200" role="img" aria-label="How a change ships. I write the spec. AI agents build on a working branch. A fresh agent reviews changes that touch access, money, data or privacy. I review and merge every production pull request. Production is reached only through that merge. Lessons become rules, so the next session starts where this one stopped.">
+<svg class="dg dg-ship-wide" viewBox="0 0 1000 200" role="img" aria-label="How a change ships. I write the spec. AI agents build on a working branch. A fresh agent reviews changes that touch access, money, data or privacy. I approve every production release. Production is reached only with that approval. Lessons become rules, so the next session starts where this one stopped.">
   <g>
   <rect x="16" y="24" width="156" height="64" rx="5" class="dg-fill"></rect>
   <text x="94" y="52" class="dg-big dg-on">I write</text>
@@ -32,22 +32,21 @@
   <polygon points="624,56 615,51 615,61" class="dg-hd"></polygon></g>
   <g>
   <rect x="625" y="24" width="156" height="64" rx="5" class="dg-fill"></rect>
-  <text x="703" y="52" class="dg-big dg-on">I review</text>
-  <text x="703" y="73" class="dg-big dg-on">and merge</text>
+  <text x="703" y="62" class="dg-big dg-on">I approve</text>
   <text x="703" y="112" class="dg-sub">every production</text>
-  <text x="703" y="129" class="dg-sub">pull request</text>
+  <text x="703" y="129" class="dg-sub">release</text>
   <line x1="781" y1="56" x2="817" y2="56" class="dg-a"></line>
   <polygon points="827,56 818,51 818,61" class="dg-hd"></polygon></g>
   <g>
   <rect x="828" y="24" width="156" height="64" rx="5" class="dg-node"></rect>
   <text x="906" y="62" class="dg-big">Production</text>
   <text x="906" y="112" class="dg-sub">reached only</text>
-  <text x="906" y="129" class="dg-sub">through that merge</text></g>
+  <text x="906" y="129" class="dg-sub">with that approval</text></g>
   <path d="M906 146 V170 H94 V152" class="dg-l"></path>
   <polygon points="94,144 89,153 99,153" class="dg-hm"></polygon>
   <text x="500" y="190" class="dg-sub">Lessons become rules, so the next session starts where this one stopped</text>
 </svg>
-<svg class="dg dg-ship-tall" viewBox="0 0 344 366" role="img" aria-label="How a change ships. I write the spec. AI agents build on a working branch. A fresh agent reviews changes that touch access, money, data or privacy. I review and merge every production pull request. Production is reached only through that merge. Lessons become rules, so the next session starts where this one stopped.">
+<svg class="dg dg-ship-tall" viewBox="0 0 344 366" role="img" aria-label="How a change ships. I write the spec. AI agents build on a working branch. A fresh agent reviews changes that touch access, money, data or privacy. I approve every production release. Production is reached only with that approval. Lessons become rules, so the next session starts where this one stopped.">
   <g>
   <g>
   <rect x="6" y="5" width="140" height="46" rx="5" class="dg-fill"></rect>
@@ -78,10 +77,9 @@
   <g>
   <g>
   <rect x="6" y="233" width="140" height="46" rx="5" class="dg-fill"></rect>
-  <text x="76" y="253" class="dg-on">I review</text>
-  <text x="76" y="268" class="dg-on">and merge</text></g>
+  <text x="76" y="260.5" class="dg-on">I approve</text></g>
   <text x="160" y="253" class="dg-sub dg-start">every production</text>
-  <text x="160" y="269" class="dg-sub dg-start">pull request</text>
+  <text x="160" y="269" class="dg-sub dg-start">release</text>
   <line x1="76" y1="279" x2="76" y2="301" class="dg-a"></line>
   <polygon points="76,309 71,300 81,300" class="dg-hd"></polygon></g>
   <g>
@@ -89,5 +87,5 @@
   <rect x="6" y="309" width="140" height="46" rx="5" class="dg-node"></rect>
   <text x="76" y="336.5">Production</text></g>
   <text x="160" y="329" class="dg-sub dg-start">reached only</text>
-  <text x="160" y="345" class="dg-sub dg-start">through that merge</text></g>
+  <text x="160" y="345" class="dg-sub dg-start">with that approval</text></g>
 </svg>
