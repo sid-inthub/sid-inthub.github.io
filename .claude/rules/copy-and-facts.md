@@ -14,8 +14,8 @@ paths:
 - **Never on this page:**
   - "solo", "one person" or "one reviewer" (the copy elsewhere says "a small team and AI agents");
   - CliqMenu as anything but "an invite-only pilot in New Zealand"; a launch date; customers, orders or revenue;
-  - for CliqBooks: its technology, a date, author or order counts, anything about AI, the App Store (its app for authors is on Google Play only);
-  - for Kidrota (listed since 2026-12-29, on Sid's word): how many families, a date, a price, the stores or anything about AI; it is always "on trial" (counted as the fourth product since the same day, Q-COUNT B);
+  - for CliqBooks: its technology, a date, author or order counts, anything about AI (its app for authors is on the App Store and Google Play);
+  - for Kidrota (listed since 2026-12-29, on Sid's word): how many families, a date, a price, the stores or anything about AI; its status is "New: families join by invitation." and its privacy line ends "no tracking tools" (counted as the fourth product since the same day, Q-COUNT B);
   - a count of AI features; any product codename, repo name or internal file name;
   - that a fresh agent reviews every change: it reviews "changes that touch access, money, data or privacy";
   - em or en dashes (a spaced hyphen, or a full stop).

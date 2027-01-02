@@ -5,8 +5,8 @@
 #   D          the GitHub view of option D, the drawing Sid picked.
 #   main site  a line already published on sid.inthub.com.au (its content/profile.ts).
 # Change a number or a status only after facts.md changes. No em or en dashes. CliqMenu is always
-# "an invite-only pilot in New Zealand". CliqBooks: no technology, dates, counts, AI or App Store.
-# Kidrota, the fourth (Sid, 29 Dec 2026): always "on trial"; no families' number, date, price, stores or AI.
+# "an invite-only pilot in New Zealand". CliqBooks: no technology, dates, counts or AI.
+# Kidrota, the fourth (Sid, 29 Dec 2026): "New", by invitation; no families' number, date, price, stores or AI.
 
 main_site: "https://sid.inthub.com.au/"
 # The contact form on the main site (Sid, 29 Dec 2026; Profile roadmap PF35). It took the place of the
@@ -64,7 +64,7 @@ products:
     - name: "CliqMenu"
       url: "https://cliqmenu.com"
       line: "Ordering for food trucks and small restaurants."     # facts 3
-      status: "Live in an invite-only pilot in New Zealand."      # facts 3
+      status: "Invite-only pilot in New Zealand."                 # facts 3
       rows:
         - label: "Web"
           text: "React on Vite; Next.js static export"            # D; main site
@@ -106,22 +106,25 @@ products:
           text: "Every order in one place, ticked off when paid, given or posted"
         - label: "Payment"
           text: "UPI, straight to the author; CliqBooks never holds the money"
-        - label: "App"                                            # facts 3 (Q-STORE A): Google Play only
+        - label: "App"                                            # facts 3: on both stores
           parts:
-            - t: "For authors, on "
+            - t: "For authors, on the "
+            - t: "App Store"
+              url: "https://apps.apple.com/app/id6844791165"
+            - t: " and "
             - t: "Google Play"
               url: "https://play.google.com/store/apps/details?id=com.inthub.cliqbooks.seller"
     - name: "Kidrota"
       url: "https://kidrota.com"
       line: "A planner for two parents: who's taking which kid where."   # facts 3
-      status: "New, on trial: families join by invitation."       # facts 3
+      status: "New: families join by invitation."                 # facts 3
       rows:                                                       # facts 3, checked in its code 29 Dec 2026
         - label: "App"
           text: "React Native with Expo: one codebase for iPhone, Android and the web"
         - label: "Backend"
           text: "Python Lambda, single-table DynamoDB, Cognito"
         - label: "Privacy"                                        # kidrota.com's own promises
-          text: "No accounts for children, no ads and no tracking"
+          text: "No accounts for children, no ads and no tracking tools"
 
 # Sid's Q-DECISIONS A (25 Dec 2026): the hard call of each product story, in the story's own words
 # (main site, content/profile.ts), shortened and never added to. Each links to its story page.

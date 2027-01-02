@@ -54,7 +54,7 @@ flowchart TB
 1. The first screen: what the page is, and the way to the main site.
 2. **From spec to production**: the "how a change ships" picture and the commit counts.
 3. **What every agent session reads first**: rules and skills, sources of truth, memory, contracts.
-4. **The products, as built**: CliqMenu, CliqHours, CliqBooks and Kidrota (on trial). Two by two on a desktop.
+4. **The products, as built**: CliqMenu, CliqHours, CliqBooks and Kidrota. Two by two on a desktop.
 5. **The calls behind them**: one architecture call per product story, each linking to its story on the main site.
 6. **Write-ups**: the two posts on inthub.com.au.
 
